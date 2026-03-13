@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Values — OptiCNC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:      #2b2d6e;
+    --navy-dark: #1e2058;
+    --navy-mid:  #3d3f88;
+    --navy-light:#eeeef8;
+    --accent:    #4a4db5;
+    --white:     #ffffff;
+    --bg:        #f8f9fc;
+    --text:      #1a1a2e;
+    --muted:     #5a5c7a;
+    --border:    #dcddf0;
+    --light-tag: #e8e9f8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--text);
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 72vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--navy-dark);
+  }
+
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.22;
+  }
+
+  .hero-content {
+    position: relative;
+    padding: clamp(3rem, 6vw, 6rem) clamp(1.5rem, 6vw, 7rem);
+    max-width: 780px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 1.25rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.1s forwards;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 2px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 2px;
+  }
+
+  .hero-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.08;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.25s forwards;
+  }
+
+  .hero-title .highlight { color: #a5a8f0; }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    background: var(--navy);
+    padding: 0.85rem clamp(1.5rem, 6vw, 7rem);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .breadcrumb span { color: rgba(255,255,255,0.85); }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: clamp(3.5rem, 7vw, 6rem) clamp(1.5rem, 6vw, 7rem);
+  }
+
+  .section-alt { background: var(--bg); }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--light-tag);
+    padding: 0.3rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-heading {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 600px;
+    line-height: 1.75;
+    margin-bottom: 0;
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 clamp(1.5rem, 6vw, 7rem);
+  }
+
+  /* ── STORY ── */
+  .story-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
+    margin-top: 2.5rem;
+  }
+
+  .story-img {
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 16px 48px rgba(43,45,110,0.15);
+    aspect-ratio: 4/3;
+  }
+
+  .story-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+
+  .story-img:hover img { transform: scale(1.03); }
+
+  .story-text p {
+    color: var(--muted);
+    font-size: 0.975rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .story-text p:last-child { margin-bottom: 0; }
+
+  /* ── VALUES ── */
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .value-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2.25rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .value-card:hover {
+    box-shadow: 0 12px 40px rgba(43,45,110,0.12);
+    transform: translateY(-3px);
+  }
+
+  .value-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--navy);
+    border-radius: 6px 0 0 6px;
+  }
+
+  .value-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    opacity: 0.7;
+  }
+
+  .value-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 0.75rem;
+  }
+
+  .value-text {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── STAT BAR ── */
+  .stat-bar {
+    background: var(--navy);
+    padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 6vw, 7rem);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* ── EDI ── */
+  .edi-layout {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+    margin-top: 2.5rem;
+  }
+
+  .edi-img-wrap {
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 16px 48px rgba(43,45,110,0.15);
+  }
+
+  .edi-img-wrap img {
+    width: 100%;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+
+  .edi-img-wrap:hover img { transform: scale(1.03); }
+
+  .edi-caption {
+    background: var(--navy);
+    color: rgba(255,255,255,0.65);
+    font-size: 0.78rem;
+    padding: 0.75rem 1rem;
+    font-style: italic;
+  }
+
+  .edi-item {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 1.25rem;
+    align-items: start;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: padding-left 0.25s ease;
+  }
+
+  .edi-item:first-child { padding-top: 0; }
+  .edi-item:last-child  { border-bottom: none; padding-bottom: 0; }
+  .edi-item:hover       { padding-left: 0.4rem; }
+
+  .edi-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--navy-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+  }
+
+  .edi-item-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+  }
+
+  .edi-item-text {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── GIVING BACK ── */
+  .giving-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .giving-card {
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(43,45,110,0.08);
+    border: 1px solid var(--border);
+    background: var(--white);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .giving-card:hover {
+    box-shadow: 0 12px 40px rgba(43,45,110,0.15);
+    transform: translateY(-4px);
+  }
+
+  .giving-card-img {
+    aspect-ratio: 16/9;
+    overflow: hidden;
+  }
+
+  .giving-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .giving-card:hover .giving-card-img img { transform: scale(1.05); }
+
+  .giving-card-body { padding: 1.5rem 1.5rem 1.75rem; }
+
+  .giving-tag {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--light-tag);
+    padding: 0.2rem 0.7rem;
+    border-radius: 100px;
+    margin-bottom: 0.85rem;
+  }
+
+  .giving-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.975rem;
+    color: var(--navy);
+    margin-bottom: 0.6rem;
+    line-height: 1.4;
+  }
+
+  .giving-card-text {
+    font-size: 0.855rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── FOOTER ── */
+  .footer-strip {
+    border-top: 1px solid var(--border);
+    padding: 1.75rem clamp(1.5rem, 6vw, 7rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-logo {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--navy);
+  }
+
+  .footer-copy { font-size: 0.78rem; color: var(--muted); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .story-layout  { grid-template-columns: 1fr; }
+    .values-grid   { grid-template-columns: 1fr; }
+    .edi-layout    { grid-template-columns: 1fr; }
+    .giving-grid   { grid-template-columns: 1fr; }
+    .stat-bar      { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .footer-strip { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">OptiCNC · Who We Are</p>
+    <h1 class="hero-title">Built on <span class="highlight">principle.</span><br>Driven by purpose.</h1>
+    <p class="hero-sub">From our founding values to the communities we serve — this is what OptiCNC stands for beyond the machine.</p>
+  </div>
+</section>
+
+<div class="breadcrumb">Home &nbsp;›&nbsp; <span>Our Values</span></div>
+
+<!-- OUR STORY -->
+<section class="section reveal">
+  <p class="section-label">01 — Our Story</p>
+  <h2 class="section-heading">The gap we were built to close.</h2>
+  <div class="story-layout">
+    <div class="story-img">
+      <img
+        src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=900&q=80"
+        alt="Engineer working at a CNC machine control panel"
+        loading="lazy"
+      >
+    </div>
+    <div class="story-text">
+      <p>OptiCNC was born from a single, stubborn observation: the industrial world was being left behind. Traditional craftsmanship was extraordinary — but it was operating without the digital intelligence it deserved.</p>
+      <p>We built OptiCNC to close that gap. Not by replacing the skills of engineers, but by amplifying them — giving every operator, manager, and facility the AI-driven tools to make smarter decisions, faster.</p>
+      <p>The result is a platform engineered for relentless precision, efficiency, and clarity; one that makes the future of manufacturing accessible today.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CORE VALUES -->
+<section class="section section-alt reveal">
+  <p class="section-label">02 — Core Values</p>
+  <h2 class="section-heading">What we stand for.</h2>
+  <p class="section-sub">Three principles that guide every line of code we write and every decision we make.</p>
+  <div class="values-grid">
+    <div class="value-card">
+      <p class="value-num">01 / 03</p>
+      <h3 class="value-name">Precision</h3>
+      <p class="value-text">Excellence lives in the details. Every AI model we deploy is engineered for technical accuracy — because in industrial environments, a fraction of a degree or a millisecond of machine time has real-world consequences.</p>
+    </div>
+    <div class="value-card">
+      <p class="value-num">02 / 03</p>
+      <h3 class="value-name">Efficiency</h3>
+      <p class="value-text">Waste is the enemy of progress. By optimising energy consumption and machine utilisation simultaneously, we help manufacturers build operations that are leaner, more profitable, and more sustainable — at scale.</p>
+    </div>
+    <div class="value-card">
+      <p class="value-num">03 / 03</p>
+      <h3 class="value-name">Clarity</h3>
+      <p class="value-text">AI should explain itself, not obscure itself. Our platform is built to surface actionable insights every operator can understand and act on — no data science degree required.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STAT BAR -->
+<div class="stat-bar reveal">
+  <div>
+    <div class="stat-number">94%</div>
+    <div class="stat-label">Average machine utilisation improvement</div>
+  </div>
+  <div>
+    <div class="stat-number">30%</div>
+    <div class="stat-label">Reduction in energy waste</div>
+  </div>
+  <div>
+    <div class="stat-number">100+</div>
+    <div class="stat-label">Facilities optimised worldwide</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- EDI -->
+<section class="section reveal">
+  <p class="section-label">03 — Equity, Diversity &amp; Inclusion</p>
+  <h2 class="section-heading">Different minds. Better machines.</h2>
+  <p class="section-sub">The strongest engineering comes from the broadest range of perspectives. Inclusion isn't a policy here — it's a design principle.</p>
+  <div class="edi-layout">
+    <div>
+      <div class="edi-img-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80"
+          alt="Diverse professionals collaborating in an engineering environment"
+          loading="lazy"
+        >
+        <div class="edi-caption">"The best solutions come from the most diverse rooms."</div>
+      </div>
+    </div>
+    <div>
+      <div class="edi-item">
+        <div class="edi-icon">🧠</div>
+        <div>
+          <h4 class="edi-item-title">Designing for Neurodiversity</h4>
+          <p class="edi-item-text">Our software and our workplace are built with neurodivergent talent in mind. Different cognitive styles aren't edge cases — they're a source of competitive advantage. OptiCNC is designed so that everyone can work at their best.</p>
+        </div>
+      </div>
+      <div class="edi-item">
+        <div class="edi-icon">🔓</div>
+        <div>
+          <h4 class="edi-item-title">Lowering the Barriers to Entry</h4>
+          <p class="edi-item-text">Advanced CNC optimisation shouldn't be the preserve of large, well-resourced operations. By making our AI tools genuinely accessible, we open doors for a wider and more diverse talent pool to thrive in modern manufacturing.</p>
+        </div>
+      </div>
+      <div class="edi-item">
+        <div class="edi-icon">⚖️</div>
+        <div>
+          <h4 class="edi-item-title">Equitable Opportunity at Every Level</h4>
+          <p class="edi-item-text">We hold ourselves accountable to fair representation — not just in hiring, but at every stage of career growth and leadership. Opportunity at OptiCNC is determined by contribution, not background.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- GIVING BACK -->
+<section class="section section-alt reveal">
+  <p class="section-label">04 — Giving Back</p>
+  <h2 class="section-heading">Success measured in impact.</h2>
+  <p class="section-sub">Revenue is a metric. Impact is a mission. These three commitments keep us accountable to the world beyond our balance sheet.</p>
+  <div class="giving-grid">
+    <div class="giving-card">
+      <div class="giving-card-img">
+        <img
+          src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=700&q=80"
+          alt="Solar panels at an industrial facility representing green energy"
+          loading="lazy"
+        >
+      </div>
+      <div class="giving-card-body">
+        <span class="giving-tag">Environment</span>
+        <h4 class="giving-card-title">Green Manufacturing Initiative</h4>
+        <p class="giving-card-text">A portion of our annual profits is reinvested into local sustainability projects targeting the carbon footprint of industrial areas — because the future of manufacturing has to be a cleaner one.</p>
+      </div>
+    </div>
+    <div class="giving-card">
+      <div class="giving-card-img">
+        <img
+          src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=700&q=80"
+          alt="Student learning engineering skills at a technical college"
+          loading="lazy"
+        >
+      </div>
+      <div class="giving-card-body">
+        <span class="giving-tag">Education</span>
+        <h4 class="giving-card-title">Free Licences for Future Machinists</h4>
+        <p class="giving-card-text">We provide complimentary OptiCNC licences to technical colleges and vocational training centres — ensuring the next generation of engineers learns energy-aware production from day one.</p>
+      </div>
+    </div>
+    <div class="giving-card">
+      <div class="giving-card-img">
+        <img
+          src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=700&q=80"
+          alt="Young students engaged in a STEM workshop"
+          loading="lazy"
+        >
+      </div>
+      <div class="giving-card-body">
+        <span class="giving-tag">Community</span>
+        <h4 class="giving-card-title">Impact Hours in STEM</h4>
+        <p class="giving-card-text">Every OptiCNC team member is encouraged to volunteer with STEM programmes in local schools — with a particular focus on underrepresented communities, where a spark of interest in engineering can change a trajectory.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-strip">
+  <div class="footer-logo">OptiCNC</div>
+  <p class="footer-copy">© 2025 OptiCNC · All rights reserved</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
